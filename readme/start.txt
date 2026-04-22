@@ -1,0 +1,45 @@
+🥇 终端 1：3D 物理引擎 (工厂车间)
+启动命令：
+
+Bash
+cd ~/palletizing_brain_workspace/ros2_ws
+/root/isaacsim/python.sh src/palletizing_brain/palletizing_brain/real_isaac_bridge.py
+核心功能： 这是系统最底层的“干活主力”。它只负责渲染真实的 3D 画面，并利用极高摩擦力材质和“质心锁定”技术生成绝对不会侧翻的箱子。为了防止崩溃，它现在退回了最安全、最轻量的 UDP 监听模式。
+
+等待标志： 看到 ✅ 3D 渲染引擎就绪... 后，再去启动终端 2。
+
+🥈 终端 2：代理节点 (翻译官)
+启动命令：
+
+Bash
+cd ~/palletizing_brain_workspace/ros2_ws
+source install/setup.bash
+ros2 run palletizing_brain isaac_proxy_node
+核心功能： 这是本次架构升级的核心！它是连接 ROS 2 宇宙和 Isaac Sim 物理引擎的桥梁。它对外提供符合标准的 ROS 2 Service 接口供“大脑”调用，对内将请求打包成 UDP 发给“工厂”。它还会耐心等待（15秒超时机制）物理引擎算完 80+ 个箱子，再把成功的回执返回给大脑。
+
+🥉 终端 3：算力大脑 (指挥中心)
+启动命令：
+
+Bash
+cd ~/palletizing_brain_workspace/ros2_ws
+source install/setup.bash
+ros2 run palletizing_brain master_node
+核心功能： 统筹全局的核心算法节点。负责计算每个箱子生成和抓取的绝对坐标。它会在内部自动加上 2 厘米的安全悬停距离，并在下发终点坐标时，自动补偿 Isaac Sim 和 JSON 文件之间 1.20981 米的 Z 轴高度差。计算完毕后，它会通过 Service 向“翻译官”下发生成任务，并在 RViz 中同步生成数字孪生碰撞盒。
+
+🏅 终端 4：规划孪生环境 (监控屏幕)
+启动命令：
+
+Bash
+cd ~/palletizing_brain_workspace/ros2_ws
+source install/setup.bash
+ros2 launch kuka_moveit_config demo.launch.py
+核心功能： 启动 MoveIt 2 和 RViz 界面。它不参与实际的业务逻辑计算，纯粹用来提供机械臂的运动学轨迹规划（避障算法）以及可视化的监控画面。
+
+🚀 终端 5：C++ 调度节点 (大老板)
+启动命令：
+
+Bash
+cd ~/palletizing_brain_workspace/ros2_ws
+source install/setup.bash
+ros2 run palletizing_executor executor_node
+核心功能： 冲锋号角。当前面四个终端全部就绪后，由这个 C++ 节点发起最终的总攻命令，下发订单任务，驱动整个流水线开始自动化抓取与码垛。

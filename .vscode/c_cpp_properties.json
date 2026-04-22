@@ -1,0 +1,17 @@
+{
+    "configurations": [
+        {
+            "name": "ROS 2 Linux",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "/opt/ros/humble/include/**",
+                "${workspaceFolder}/ros2_ws/install/**"
+            ],
+            "compileCommands": "${workspaceFolder}/ros2_ws/build/palletizing_executor/compile_commands.json",
+            "cStandard": "gnu17",
+            "cppStandard": "gnu++17",
+            "intelliSenseMode": "linux-gcc-x64"
+        }
+    ],
+    "version": 4
+}

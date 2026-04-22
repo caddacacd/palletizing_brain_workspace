@@ -1,0 +1,6 @@
+# 请求 (Request)：把原来 UDP 传的 JSON 字符串打包放在这里发送
+string json_payload
+---
+# 响应 (Response)：Isaac Sim 生成完毕后，返回成功标志和消息
+bool success
+string message
